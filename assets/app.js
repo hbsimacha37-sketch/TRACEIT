@@ -78,6 +78,7 @@ document.querySelectorAll('.btn-action').forEach(btn => {
       const data = await res.json();
       if (data.ok) {
         if (cmd === 'PHOTO') {
+          alert('📸 PHOTO command sent. Keep the TRACE IT app open on the device — the camera requires the app to be visible.');
           pollForPhoto(id, data.command_id);
         } else if (cmd === 'LOCK' || cmd === 'WIPE') {
           const adminActive = card.dataset.admin === '1';

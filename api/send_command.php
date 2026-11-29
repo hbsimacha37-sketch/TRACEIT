@@ -73,10 +73,11 @@ try {
     $stmt = $conn->prepare("INSERT INTO commands (device_id, command) VALUES (?,?)");
     $stmt->bind_param('is', $id, $cmd);
     $stmt->execute();
+    $newCmdId = (int)$conn->insert_id;   // capture BEFORE commit() resets insert_id to 0
     $stmt->close();
 
     $conn->commit();
-    json_out(['ok' => true, 'command_id' => $conn->insert_id]);
+    json_out(['ok' => true, 'command_id' => $newCmdId]);
 } catch (Exception $e) {
     $conn->rollback();
     json_out(['ok' => false, 'error' => 'db error']);
