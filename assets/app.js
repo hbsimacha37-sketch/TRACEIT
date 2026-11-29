@@ -100,13 +100,13 @@ document.querySelectorAll('.btn-action').forEach(btn => {
 // ── Poll for LOCK / WIPE result ──────────────────────────────────────────────
 function pollForLockStatus(deviceId, commandId, cmd) {
   let attempts = 0;
-  const max = 20; // poll for up to ~2 minutes
+  const max = 35; // poll for up to ~3.5 minutes
 
   const interval = setInterval(async () => {
     attempts++;
     if (attempts > max) {
       clearInterval(interval);
-      alert(`⏳ ${cmd} command sent but no confirmation received within 2 minutes. The device may be offline.`);
+      alert(`⏳ ${cmd} command sent but no confirmation received within 3.5 minutes. The device may be offline.`);
       return;
     }
 
@@ -140,7 +140,7 @@ function pollForLockStatus(deviceId, commandId, cmd) {
 // ── Poll for photo result ────────────────────────────────────────────────────
 function pollForPhoto(deviceId, commandId) {
   let attempts = 0;
-  const max    = 30; // poll for up to ~3 minutes
+  const max    = 35; // poll for up to ~3.5 minutes
 
   const panel = document.getElementById('photo-' + deviceId);
   const img   = document.getElementById('photo-img-' + deviceId);
@@ -152,7 +152,7 @@ function pollForPhoto(deviceId, commandId) {
     attempts++;
     if (attempts > max) {
       clearInterval(interval);
-      alert('⏳ Photo command sent but no image received within 3 minutes. The device may be offline or the camera may be unavailable.');
+      alert('⏳ Photo command sent but no image received within 3.5 minutes. The device may be offline or the camera may be unavailable.');
       return;
     }
 
