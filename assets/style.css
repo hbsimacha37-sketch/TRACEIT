@@ -1,0 +1,282 @@
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+  color: #000;
+}
+
+a {
+  color: #0052FF;
+  text-decoration: none;
+}
+
+/* ── Logo ──────────────────────────────────────────────────────────────────── */
+.logo {
+  font-weight: 800;
+  font-size: 20px;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logo span {
+  color: #0052FF;
+  letter-spacing: .5px;
+}
+
+/* ── Login page ────────────────────────────────────────────────────────────── */
+.login-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* standard syntax — works in all modern browsers */
+  background: linear-gradient(135deg, #0052FF 0%, #000 100%);
+  padding: 16px;
+}
+
+.login-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  /* Responsive: fills screen on small phones, capped at 360px on larger ones */
+  width: min(360px, 94vw);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+  text-align: center;
+}
+
+.login-card .logo {
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.tag {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 16px; /* ≥16px prevents iOS auto-zoom on focus */
+  margin-bottom: 14px;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #0052FF;
+}
+
+/* ── Primary button ────────────────────────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  min-height: 44px; /* touch target */
+  background: #0052FF;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:hover {
+  background: #0041cc;
+}
+.btn-primary:active {
+  background: #0035aa;
+}
+
+/* ── Alerts ────────────────────────────────────────────────────────────────── */
+.alert {
+  background: #ffe6e6;
+  color: #c00;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.small {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+/* ── Top bar ───────────────────────────────────────────────────────────────── */
+.topbar {
+  background: #fff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+  position: -webkit-sticky; /* Safari */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logout {
+  color: #FF3B30;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+
+/* ── Dashboard layout ──────────────────────────────────────────────────────── */
+.container {
+  max-width: 960px;
+  width: 100%; /* prevents overflow on small screens */
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+}
+
+/* ── Device card header ────────────────────────────────────────────────────── */
+.device-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.device-head h3 {
+  font-size: 16px;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────────────── */
+.badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge.online  { background: #e6f7ec; color: #00A344; }
+.badge.offline { background: #ffe6e6; color: #FF3B30; }
+
+/* ── Map ───────────────────────────────────────────────────────────────────── */
+.map {
+  /* Scales between 200px on tiny phones and 300px on large screens */
+  height: clamp(200px, 40vw, 300px);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+/* ── Status chips ──────────────────────────────────────────────────────────── */
+.status-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: #f0f4ff;
+  color: #0052FF;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.chip b {
+  color: #000;
+}
+
+/* ── Action buttons ────────────────────────────────────────────────────────── */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn-action {
+  padding: 14px 8px;
+  min-height: 44px; /* touch target */
+  border: none;
+  background: #0052FF;
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-action:hover {
+  background: #0041cc;
+  transform: translateY(-2px);
+}
+.btn-action:active {
+  transform: translateY(0);
+}
+.btn-action.danger       { background: #FF3B30; }
+.btn-action.danger:hover { background: #cc2e26; }
+
+/* ── Photo panel ───────────────────────────────────────────────────────────── */
+.photo-panel {
+  margin-top: 12px;
+}
+
+/* ── Responsive: tablets and small desktops (≤ 600px) ─────────────────────── */
+@media (max-width: 600px) {
+  .actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .container {
+    margin: 16px auto;
+  }
+}
+
+/* ── Responsive: narrow phones (≤ 480px) ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .btn-action {
+    font-size: 12px;
+    padding: 12px 6px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .device-head h3 {
+    font-size: 15px;
+  }
+}

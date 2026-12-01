@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Block direct access to sensitive files
+<FilesMatch "^(config|db)\.php$">
+  Require all denied
+</FilesMatch>
+
+# Block direct access to log files
+<FilesMatch "\.log$">
+  Require all denied
+</FilesMatch>

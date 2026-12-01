@@ -1,0 +1,16 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "B1",
+      "file": "config.php",
+      "lines": "17-22",
+      "also_affects": ["includes/auth.php:5"],
+      "summary": "APP_URL built from dirname(SCRIPT_NAME) produces wrong base path when any api/*.php file is the entry point",
+      "detail": "dirname($_SERVER['SCRIPT_NAME']) equals '/TRACEIT/api' when config.php is loaded through an api/ file. APP_URL becomes 'http://host/TRACEIT/api'. auth.php then redirects unauthenticated requests to 'http://host/TRACEIT/api/index.php' (a 404) instead of 'http://host/TRACEIT/index.php'. The reachable path is any request to api/send_command.php without a valid session (e.g., expired session).",
+      "consequence": "Unauthenticated or session-expired users who trigger api/send_command.php receive a 302 to a nonexistent URL and see a JS error alert rather than being redirected to the login page.",
+      "correction": "Replace the SCRIPT_NAME-derived basePath with the fixed subpath string '/TRACEIT' in config.php: `$basePath = '/TRACEIT';` followed by `define('APP_URL', $scheme . '://' . $host . $basePath);`. This is not a hardcoded host — it is the app's document-root-relative install path, which is constant. The /api-stripping workaround in api/photo_result.php line 35 can then also be removed."
+    }
+  ],
+  "reviewDoc": "c:\\xampp\\htdocs\\TRACEIT\\.agents\\tasks\\traceit-network-aware\\review.md"
+}
