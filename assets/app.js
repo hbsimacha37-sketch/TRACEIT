@@ -26,7 +26,7 @@ DEVICES.forEach(d => {
 async function refresh() {
   for (const d of DEVICES) {
     try {
-      const res  = await fetch(`api/ping.php?status=1&device_id=${d.id}`);
+      const res  = await fetch(`api/device_status.php?device_id=${d.id}`);
       const data = await res.json();
       if (!data.ok) continue;
 
