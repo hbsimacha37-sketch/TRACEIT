@@ -85,12 +85,6 @@ void _registerMainIsolateHandlers() {
     }
   });
 
-  // Dedicated liveness probe used by CommandHandler._photo to verify the main
-  // isolate is alive without colliding with 'adminStatusResult' events that
-  // _sendLocation may emit at the same time.
-  service.on('probeLiveness').listen((_) {
-    service.invoke('probeLivenessResult', {});
-  });
 }
 
 /// Copy the bundled alarm wav into the app documents directory and persist

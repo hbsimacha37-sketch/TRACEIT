@@ -63,47 +63,15 @@ class CommandHandler {
 
   static Future<void> _photo(int id, ServiceInstance service, String? uid) async {
     try {
-      // Read-only permission check — do NOT request from background isolate.
-      // On Android 10+ permission dialogs cannot be shown from a background
-      // service. The permission must have been granted during setup (foreground).
       final status = await Permission.camera.status;
       if (!status.isGranted) {
         await Api.ack(id: id, ok: false, result: 'photo failed: camera permission denied', deviceUid: uid);
         return;
       }
 
-      // Liveness probe: verify the main isolate is alive and responding before
-      // invoking takePhoto. Uses a unique event pair ('probeLiveness' /
-      // 'probeLivenessResult') to avoid collision with the 'getAdminStatus' /
-      // 'adminStatusResult' events that _sendLocation may emit concurrently.
-      final probeCompleter = Completer<bool>();
-      late StreamSubscription probeSub;
-      probeSub = service.on('probeLivenessResult').listen((data) {
-        probeSub.cancel();
-        if (!probeCompleter.isCompleted) probeCompleter.complete(true);
-      });
-      service.invoke('probeLiveness');
-      final mainIsolateAlive = await probeCompleter.future.timeout(
-        const Duration(seconds: 3),
-        onTimeout: () {
-          probeSub.cancel();
-          return false;
-        },
-      );
-
-      if (!mainIsolateAlive) {
-        await Api.ack(
-          id: id,
-          ok: false,
-          result: 'photo failed: app must be open in foreground to take photo',
-          deviceUid: uid,
-        );
-        return;
-      }
-
-      // Subscribe to the result stream BEFORE invoking takePhoto to avoid a
-      // race where the main isolate responds before firstWhere starts listening
-      // and the event is dropped, causing the 30-second timeout every time.
+      // Relay through the main isolate (no liveness gate).
+      // The main isolate's takePhoto listener calls capturePhoto on the
+      // traceit/admin MethodChannel and returns the result via photoResult.
       final resultFuture = service
           .on('photoResult')
           .firstWhere((data) => data != null && data['command_id'] == id)
