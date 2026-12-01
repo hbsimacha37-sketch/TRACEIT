@@ -6,7 +6,7 @@ $step = $_POST['step'] ?? 'phone';
 $msg  = '';
 
 if ($step === 'send_otp') {
-    $phone = clean($_POST['phone'] ?? '');
+    $phone = normalize_phone($_POST['phone'] ?? '');
     if (!preg_match('/^\+?\d{9,15}$/', $phone)) {
         $msg = "Enter a valid phone number (e.g. +260971234567)";
     } else {
