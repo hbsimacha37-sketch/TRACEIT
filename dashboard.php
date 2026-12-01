@@ -7,7 +7,6 @@ $uid = (int)$_SESSION['user_id'];
 
 $relatedIds = owned_user_ids($conn, $uid);
 $idList = implode(',', $relatedIds);
-$idList = implode(',', $relatedIds);
 
 $result = $conn->query("SELECT * FROM devices WHERE user_id IN ($idList) ORDER BY id DESC");
 $devices = [];
