@@ -42,9 +42,9 @@ async function refresh() {
       badge.textContent = data.online ? 'Online' : 'Offline';
 
       if (markers[d.id] && data.lat && data.lng) {
-        markers[d.id].setLatLng([data.lat, data.lng]);
-        maps[d.id].setView([data.lat, data.lng]);
-      }
+  markers[d.id].setLatLng([data.lat, data.lng]);
+  // Don't call setView() here - it hijacks the user's pan/zoom every 15s
+}
     } catch (err) {
       // Silent fail — network hiccup, try again next cycle
     }
