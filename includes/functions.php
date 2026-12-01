@@ -72,8 +72,7 @@ function owned_user_ids($conn, $uid) {
 
 function send_sms($to, $msg) {
     if (!defined('SMS_ENABLED') || !SMS_ENABLED) {
-        file_put_contents(__DIR__ . '/../sms.log', date('c') . " -> $to : $msg\n", FILE_APPEND);
-        return true;
+       file_put_contents(__DIR__ . '/../storage/sms.log', ...
     }
     $url = 'https://api.africastalking.com/version1/messaging';
     $ch = curl_init($url);
