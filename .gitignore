@@ -1,0 +1,41 @@
+# Flutter build output
+flutter_app/build/
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+flutter_app/.packages
+flutter_app/pubspec.lock
+
+# Flutter logs
+flutter_app/*.log
+flutter_app/android/.gradle/
+flutter_app/android/local.properties
+flutter_app/android/app/debug/
+flutter_app/android/app/profile/
+flutter_app/android/app/release/
+flutter_app/android/captures/
+flutter_app/android/.idea/
+flutter_app/android/key.properties
+flutter_app/*.jks
+
+# Dart/Flutter generated
+flutter_app/**/*.g.dart
+flutter_app/**/*.freezed.dart
+
+# Uploaded photos (runtime data, not source)
+uploads/
+
+# XAMPP / PHP logs
+*.log
+analyze2.log
+photo_fix_plan.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+*.iml
+.vscode/
