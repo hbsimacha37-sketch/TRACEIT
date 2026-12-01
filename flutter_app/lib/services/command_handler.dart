@@ -63,28 +63,26 @@ class CommandHandler {
 
   static Future<void> _photo(int id, ServiceInstance service, String? uid) async {
     try {
-      var status = await Permission.camera.status;
-      if (!status.isGranted) {
-        status = await Permission.camera.request();
-      }
+      // Read-only permission check — do NOT request from background isolate.
+      // On Android 10+ permission dialogs cannot be shown from a background
+      // service. The permission must have been granted during setup (foreground).
+      final status = await Permission.camera.status;
       if (!status.isGranted) {
         await Api.ack(id: id, ok: false, result: 'photo failed: camera permission denied', deviceUid: uid);
         return;
       }
 
       // Liveness probe: verify the main isolate is alive and responding before
-      // invoking takePhoto. The main isolate must be alive to handle the
-      // takePhoto event via the MethodChannel bridge in main.dart. If the OS
-      // has killed the UI isolate (screen off, backgrounded), the probe times
-      // out and we ack immediately with a clear failure reason instead of
-      // hanging for 30 seconds then timing out silently.
+      // invoking takePhoto. Uses a unique event pair ('probeLiveness' /
+      // 'probeLivenessResult') to avoid collision with the 'getAdminStatus' /
+      // 'adminStatusResult' events that _sendLocation may emit concurrently.
       final probeCompleter = Completer<bool>();
       late StreamSubscription probeSub;
-      probeSub = service.on('adminStatusResult').listen((data) {
+      probeSub = service.on('probeLivenessResult').listen((data) {
         probeSub.cancel();
         if (!probeCompleter.isCompleted) probeCompleter.complete(true);
       });
-      service.invoke('getAdminStatus');
+      service.invoke('probeLiveness');
       final mainIsolateAlive = await probeCompleter.future.timeout(
         const Duration(seconds: 3),
         onTimeout: () {

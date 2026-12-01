@@ -13,9 +13,6 @@
 # Geolocator
 -keep class com.baseflow.geolocator.** { *; }
 
-# Camera
--keep class io.flutter.plugins.camera.** { *; }
-
 # device_info_plus
 -keep class dev.fluttercommunity.plus.device_info.** { *; }
 

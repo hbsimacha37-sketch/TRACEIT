@@ -1,0 +1,52 @@
+name: traceit
+description: TRACE IT — Track, Lock, Recover your device.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP
+  http: ^1.2.1
+
+  # Storage
+  shared_preferences: ^2.2.3
+
+  # GPS
+  geolocator: ^11.0.0
+
+  # Device ID — updated to fix Kotlin Gradle Plugin warning
+  device_info_plus: ^13.0.0
+
+  # Battery — updated to fix Kotlin Gradle Plugin warning
+  battery_plus: ^7.1.1
+
+  # Camera (PHOTO command handled natively via Camera2 in MainActivity.kt)
+  permission_handler: ^11.3.1
+
+  # UUID generation for device UID
+  uuid: ^4.3.3
+
+  # Background service
+  flutter_background_service: ^5.0.5
+  flutter_background_service_android: ^6.2.2
+
+  # Alarm playback for RING command
+  audioplayers: ^6.0.0
+  # App documents directory for copying the alarm asset to disk
+  path_provider: ^2.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/mixkit-classic-alarm-995.wav

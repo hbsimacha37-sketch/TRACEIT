@@ -6,10 +6,11 @@
             <certificates src="system"/>
         </trust-anchors>
     </base-config>
-    <!-- Allow HTTPS to any ngrok.io subdomain and ngrok-free.app domain -->
+    <!-- Allow HTTPS to any ngrok subdomain/domain variant -->
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">ngrok.io</domain>
         <domain includeSubdomains="true">ngrok-free.app</domain>
+        <domain includeSubdomains="true">ngrok-free.dev</domain>
         <trust-anchors>
             <certificates src="system"/>
         </trust-anchors>
