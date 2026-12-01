@@ -5,21 +5,8 @@ require_once __DIR__ . '/includes/auth.php';
 
 $uid = (int)$_SESSION['user_id'];
 
-// Find all user IDs that share the same normalized phone number
-// This handles format mismatches: 0976495351, +260976495351, 260976495351
-$userPhone = $conn->query("SELECT phone FROM users WHERE id=$uid")->fetch_assoc()['phone'] ?? '';
-$digits = preg_replace('/\D+/', '', $userPhone);
-// Normalize to 9-digit suffix for comparison
-$suffix = strlen($digits) >= 9 ? substr($digits, -9) : $digits;
-$likePattern = $conn->real_escape_string('%' . $suffix);
-$relatedIds = [$uid];
-if ($suffix) {
-    $res = $conn->query("SELECT id FROM users WHERE phone LIKE '$likePattern'");
-    while ($row = $res->fetch_assoc()) {
-        $relatedIds[] = (int)$row['id'];
-    }
-}
-$relatedIds = array_unique($relatedIds);
+$relatedIds = owned_user_ids($conn, $uid);
+$idList = implode(',', $relatedIds);
 $idList = implode(',', $relatedIds);
 
 $result = $conn->query("SELECT * FROM devices WHERE user_id IN ($idList) ORDER BY id DESC");
